@@ -139,10 +139,15 @@ mkdir ~/local/collada
 cp -r /opt/ros/<distro>/share/pr2_description ~/local/collada
 cp -r /opt/ros/<distro>/share/fetch_description ~/local/collada
 ```
+
 For the Baxter robot, you will also need the end-effector descriptions:
 ```
 cp -r ~/catkin_ws/src/rapid_pbd/config/baxter_description ~/local/collada
 cp -r ~/catkin_ws/src/rapid_pbd/config/rethink_ee_description ~/local/collada
+```
+Or you could copy the official ones from baxter_common:
+```
+cp -r src/baxter_common/*_description/ ~/local/collada/
 ```
 
 You need to serve it as static content, but you must explicitly allow cross-origin requests.
