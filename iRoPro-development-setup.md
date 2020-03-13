@@ -1,0 +1,197 @@
+# Clone iRoPro
+Clone this repository and its messages:
+```
+cd ~/catkin_ws/src
+git clone git@github.com:ysl208/iRoPro.git
+git clone git@github.com:ysl208/rapid_pbd_msgs.git
+```
+Rename iRoPro to rapid_pbd
+
+# Build the backend
+## Backend dependencies
+
+### MongoDB
+
+Install `pymongo` version 3.4:
+```
+$ sudo pip install pymongo==3.4
+$ python -c 'import pymongo; print pymongo.version'
+3.4.0
+```
+
+[This fork](https://github.com/jstnhuang/mongodb_store) of `mongodb_store` is necessary to avoid startup errors (see [strands-project/mongodb_store#196](https://github.com/strands-project/mongodb_store/issues/196)):
+```
+cd ~/catkin_ws/src
+git clone git@github.com:jstnhuang/mongodb_store.git
+```
+Or just install the official version:
+```
+sudo apt-get install ros-<distribution>-mongodb-store
+```
+
+### Transform_graph
+The Rapid PbD part uses a transform_graph for object perception:
+```
+cd ~/catkin_ws/src
+git clone git@github.com/jstnhuang/surface_perception.git
+git clone git@github.com/jstnhuang/transform_graph.git
+```
+
+###  MoveIt for motion planning
+Install [MoveIt](https://moveit.ros.org/install/) which is for motion planning:
+```
+sudo apt-get install ros-<distribution>-moveit
+sudo apt-get install ros-<distribution>-simple-grasping
+```
+
+###  PDDL planner
+Install [PDDL planner](http://docs.ros.org/indigo/api/pddl_planner/html/) developed by Ryohei Ueda available for ROS indigo:
+```
+sudo apt-get install ros-indigo-pddl-planner ros-indigo-pddl-planner-msgs
+(optional) sudo apt-get install ros-indigo-pddl-planner-viewer
+```
+If you want to install it for ROS melodic, you can install it from source by cloning
+```
+git clone https://github.com/jsk-ros-pkg/jsk_planning.git
+catkin build pddl_planner
+```
+
+### rosdep
+
+Get other dependencies through `rosdep`:
+```
+cd ~/catkin_ws
+rosdep install --from-paths src --ignore-src --rosdistro=<distribution> -y
+```
+For ROS melodic, you might need these:
+```
+git clone https://github.com/RobotWebTools/ros_web_video.git
+git clone https://github.com/jstnhuang/robot_markers.git
+git clone https://github.com/jstnhuang/moveit_goal_builder.git
+```
+
+## Build it
+You might want to install `python-catkin-tools` first in order to use `catkin build <package>`:
+```
+sudo apt-get install python-catkin-tools
+```
+To build all packages, run
+```
+catkin build
+```
+
+# Frontend
+## Build the frontend
+**One-time setup**
+
+First, [install Node.js](https://github.com/hcrlab/wiki/wiki/Resources%3A-Web-Development%3A-Installing-Node):
+We recommend using [nvm](https://github.com/creationix/nvm) to install Node.js.
+To do so, find the [install script](https://github.com/creationix/nvm#install-script) in their README and run it.
+
+Example:
+```bash
+curl -o- https://raw.githubusercontent.com/creationix/nvm/v0.33.2/install.sh | bash
+source ~/.bashrc
+```
+
+Next, install the latest version of Node:
+```
+nvm install node
+```
+
+You should now have Node installed, check by running:
+```
+node -v
+```
+
+
+Then, install Polymer and bower:
+```
+npm install -g bower polymer-cli
+```
+
+Go to the `frontend` folder and run `bower update`:
+```
+cd rapid_pbd/frontend
+bower update
+```
+
+**Development and deployment**
+
+When you are developing, just go to the frontend folder and run `polymer serve`:
+```
+cd frontend
+polymer serve
+```
+
+Polymer will tell you the address of the app (usually localhost:8081).
+
+
+## Collada file server
+In order to see robot meshes in the web interface, you will need to run a Collada file server with cross-origin resource sharing on.
+
+The following instructions were taken from [Serving URDFs](https://github.com/hcrlab/wiki/wiki/Resources%3A-Web-Development%3A-Serving-URDF)
+
+To serve a URDF of a robot in a way that works with [ros3djs](http://wiki.ros.org/ros3djs/Tutorials/VisualizingAURDF), copy the `ROBOT_description` package:
+
+```
+mkdir ~/local/collada
+cp -r /opt/ros/<distro>/share/pr2_description ~/local/collada
+cp -r /opt/ros/<distro>/share/fetch_description ~/local/collada
+```
+For the Baxter robot, you will also need the end-effector descriptions:
+```
+cp -r ~/catkin_ws/src/rapid_pbd/config/baxter_description ~/local/collada
+cp -r ~/catkin_ws/src/rapid_pbd/config/rethink_ee_description ~/local/collada
+```
+
+You need to serve it as static content, but you must explicitly allow cross-origin requests.
+One way to do this is to use the [Caddy](https://caddyserver.com/) web server:
+
+```
+curl https://getcaddy.com | bash -s personal http.cors
+```
+
+- Add the following Caddyfile to ~/local/collada:
+
+```
+cd ~/local/collada
+vim Caddyfile
+```
+
+**Caddyfile**
+```
+localhost:8001
+cors
+tls off
+```
+
+Now to serve the URDF, just run Caddy:
+```
+cd ~/local/collada
+caddy
+```
+
+# Optional setup
+Make sure your robot either has a depth camera or use a Kinect xBox/Kinect2.
+This needs to be installed and calibrated. 
+
+### Mock point clouds
+When running Rapid PbD in simulation, the system expects point clouds to be published to the `/mock_point_cloud` topic.
+This allows you to try out different perception scenarios without having to change the Gazebo world.
+
+You will need to write your own code to save point clouds in the `base_link` frame and publish them to `/mock_point_cloud`.
+Or, you can use the [CSE 481C](https://github.com/cse481sp17/cse481c) class code:
+```
+cd ~/catkin_ws/src
+git clone git@github.com:cse481sp17/cse481c.git
+catkin build
+rosrun perception save_cloud NAME.bag
+rosrun applications publish_saved_cloud NAME.bag
+```
+
+### Baxter eyes
+For having Baxter eyes that follow the joints, install the package [baxter_eyes](https://github.com/Anne-Gaisne/baxter_eyes)
+```
+git clone git@github.com:Anne-Gaisne/baxter_eyes.git
+```
