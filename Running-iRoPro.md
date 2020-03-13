@@ -1,0 +1,90 @@
+## Commands to run iRoPro (mainly for Baxter robot)
+Run the following commands in a separate tab
+```
+roscore
+```
+
+## Baxter robot commands
+(Optional) If running a Baxter simulation instead of a real robot:
+```
+roslaunch baxter_gazebo baxter_world.launch
+```
+
+Enable robot
+```
+rosrun baxter_tools enable_robot.py -e && rosrun baxter_tools tuck_arms -u
+```
+
+Disable robot
+```
+rosrun baxter_tools enable_robot.py -d && rosrun baxter_tools tuck_arms -t
+```
+
+Start gripper and joint action servers & gripper cuff buttons
+```
+rosrun baxter_interface gripper_action_server.py & 
+rosrun baxter_interface joint_trajectory_action_server.py -l both & 
+rosrun baxter_interface head_action_server.py & 
+rosrun baxter_examples gripper_cuff_control.py
+``` 
+
+## iRoPro nodes (all in separate tabs)
+First run the ROSbridge websocket
+```
+roslaunch rapid_pbd web_prereqs.launch
+```
+Launch the MoveIt launch files. For the Baxter robot you may want to disable the grippers to avoid errors:
+```
+roslaunch rapid_pbd baxter_moveit.launch right_electric_gripper:=false left_electric_gripper:=true
+```
+
+Start program executor node. For using the robot simulation or mock point cloud data, set `sim:=true` and `kinect:=false`:
+```
+roslaunch rapid_pbd baxter.launch sim:=false kinect:=true --screen
+```
+
+Start editor node:
+```
+roslaunch rapid_pbd editor.launch robot:=baxter --screen
+```
+
+### PDDL planner
+This allows iRoPro to send rostopics to a [PDDL planner](http://docs.ros.org/indigo/api/pddl_planner/)
+```
+roslaunch pddl_planner pddl_ff.launch
+```
+
+### Kinect xBox 
+```
+roslaunch freenect_launch freenect.launch
+```
+
+### Local web app - on http://localhost:8081
+```
+cd ~/catkin_ws/src/rapid_pbd/frontend
+polymer serve
+```
+
+### Robot model for visualization (this might crash the browser)
+```
+cd ~/local/collada
+caddy
+```
+
+## Optional packages
+### Baxter eyes
+For Baxter eyes, install the package [baxter_eyes](https://github.com/Anne-Gaisne/baxter_eyes), then run
+```
+roslaunch baxter_eyes baxter_eyes.launch
+```
+
+### Kinect2 instead of Kinect Xbox
+```
+roslaunch kinect2_bridge kinect2_bridge.launch publish_tf:=true
+```
+
+### Static server instead of local web app - on http://localhost:9080
+```
+cd ~/catkin_ws/src/rapid_pbd/frontend
+polymer serve
+```
