@@ -4,5 +4,6 @@ The goal of the system is to provide an easy way to program low- and high-level 
 As it is based on [Rapid PbD](https://github.com/jstnhuang/rapid_pbd/) which is a programming by demonstration (PbD) system for the PR2, Fetch, and Baxter robots, the set up instructions are similar:
 
 - [Development setup](iRoPro-development-setup)
-- [Running iRoPro](Running-iRoPro)
-- [Program execution API](Program-execution-API)
+- [Running iRoPro (on Baxter Robot)](Running-iRoPro)
+- [Bugs & Troubleshooting](Bugs-&-Troubleshooting)
+- [Setting up iRoPro on a new robot](Setting-up-iRoPro-on-a-new-robot)
