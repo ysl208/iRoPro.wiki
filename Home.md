@@ -6,4 +6,4 @@ As it is based on [Rapid PbD](https://github.com/jstnhuang/rapid_pbd/) which is 
 - [Development setup](iRoPro-development-setup)
 - [Running iRoPro (on Baxter Robot)](Running-iRoPro)
 - [Bugs & Troubleshooting](Bugs-&-Troubleshooting)
-- [Setting up iRoPro on a new robot](Setting-up-iRoPro-on-a-new-robot)
+- [Setting up iRoPro on a new robot (e.g. UR)](Setting-up-iRoPro-on-a-new-robot-(e.g.-UR))
