@@ -40,3 +40,73 @@ Modify the front-end files to take into account the new robot:
 ```
 frontend/src/pbd-*.html
 ```
+
+## Commands to run iRoPro (on the UR)
+Run the following commands in a separate tab
+```
+roscore
+```
+
+(Optional) If running a UR simulation instead of a real robot:
+```
+roslaunch ur_gazebo ur5.launch
+```
+
+
+
+The rest is the same as for the existing robots
+
+## iRoPro nodes (all in separate tabs)
+First run the ROSbridge websocket
+```
+roslaunch rapid_pbd web_prereqs.launch
+```
+Launch the MoveIt launch files. For the Baxter robot you may want to disable the grippers to avoid errors:
+```
+roslaunch rapid_pbd ur_moveit.launch
+```
+
+Start program executor node. For using the robot simulation or mock point cloud data, set `sim:=true` and `kinect:=false`:
+```
+roslaunch rapid_pbd ur.launch sim:=false kinect:=true --screen
+```
+
+Start editor node:
+```
+roslaunch rapid_pbd editor.launch robot:=ur --screen
+```
+
+### PDDL planner
+This allows iRoPro to send rostopics to a [PDDL planner](http://docs.ros.org/indigo/api/pddl_planner/)
+```
+roslaunch pddl_planner pddl_ff.launch
+```
+
+### Kinect xBox 
+```
+roslaunch freenect_launch freenect.launch
+```
+
+### Local web app - on http://localhost:8081
+```
+cd ~/catkin_ws/src/rapid_pbd/frontend
+polymer serve
+```
+
+### Robot model for visualization (this might crash the browser)
+```
+cd ~/local/collada
+caddy
+```
+
+## Optional packages
+### Kinect2 instead of Kinect Xbox
+```
+roslaunch kinect2_bridge kinect2_bridge.launch publish_tf:=true
+```
+
+### Static server instead of local web app - on http://localhost:9080
+```
+cd ~/catkin_ws/src/rapid_pbd/frontend
+polymer serve
+```
