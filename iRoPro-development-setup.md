@@ -2,8 +2,8 @@
 Clone this repository and its messages:
 ```
 cd ~/catkin_ws/src
-git clone git@github.com:ysl208/iRoPro.git
-git clone git@github.com:ysl208/rapid_pbd_msgs.git
+git clone https://github.com:ysl208/iRoPro.git
+git clone https://github.com:ysl208/rapid_pbd_msgs.git
 ```
 Rename iRoPro to rapid_pbd
 
@@ -22,7 +22,7 @@ $ python -c 'import pymongo; print pymongo.version'
 [This fork](https://github.com/jstnhuang/mongodb_store) of `mongodb_store` is necessary to avoid startup errors (see [strands-project/mongodb_store#196](https://github.com/strands-project/mongodb_store/issues/196)):
 ```
 cd ~/catkin_ws/src
-git clone git@github.com:jstnhuang/mongodb_store.git
+git clone https://github.com:jstnhuang/mongodb_store.git
 ```
 Or just install the official version:
 ```
@@ -33,15 +33,14 @@ sudo apt-get install ros-<distribution>-mongodb-store
 The Rapid PbD part uses a transform_graph for object perception:
 ```
 cd ~/catkin_ws/src
-git clone git@github.com/jstnhuang/surface_perception.git
-git clone git@github.com/jstnhuang/transform_graph.git
+git clone https://github.com/jstnhuang/surface_perception.git
+git clone https://github.com/jstnhuang/transform_graph.git
 ```
 
 ###  MoveIt for motion planning
 Install [MoveIt](https://moveit.ros.org/install/) which is for motion planning:
 ```
-sudo apt-get install ros-<distribution>-moveit
-sudo apt-get install ros-<distribution>-simple-grasping
+sudo apt-get install ros-<distribution>-moveit ros-<distribution>-simple-grasping
 ```
 
 ###  PDDL planner
@@ -189,7 +188,7 @@ You will need to write your own code to save point clouds in the `base_link` fra
 Or, you can use the [CSE 481C](https://github.com/cse481sp17/cse481c) class code:
 ```
 cd ~/catkin_ws/src
-git clone git@github.com:cse481sp17/cse481c.git
+git clone https://github.com:cse481sp17/cse481c.git
 catkin build
 rosrun perception save_cloud NAME.bag
 rosrun applications publish_saved_cloud NAME.bag
@@ -198,5 +197,5 @@ rosrun applications publish_saved_cloud NAME.bag
 ### Baxter eyes
 For having Baxter eyes that follow the joints, install the package [baxter_eyes](https://github.com/Anne-Gaisne/baxter_eyes)
 ```
-git clone git@github.com:Anne-Gaisne/baxter_eyes.git
+git clone https://github.com:Anne-Gaisne/baxter_eyes.git
 ```
