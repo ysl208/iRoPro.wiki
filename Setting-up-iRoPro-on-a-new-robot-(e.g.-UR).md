@@ -1,112 +1,68 @@
 iRoPro was implemented on the Baxter research robot but can be adapted to be used on any other ROS-based robots.
-It is based on Rapid PbD, which worked on PR2 and Fetch robots but iRoPro has not been tested on them.
+It is based on Rapid PbD, which was set up on PR2, Fetch and Baxter robots but iRoPro only works for Baxter.
 
 Depending on the robot itself (e.g. one- or two-armed, camera on head), the modifications will be similar to the Baxter, PR2 or Fetch setups.
-As an example to set it up on UniversalRobot (UR), which is most similar to the Fetch robot:
+As an example to set it up on [Universal Robot (UR)](https://github.com/ros-industrial/universal_robot), which is most similar to the Fetch robot. You may first want to build the robot interface of the [Universal Robot (UR)](https://github.com/ros-industrial/universal_robot). Make sure to set up [URCap](https://github.com/UniversalRobots/Universal_Robots_ROS_Driver/blob/master/ur_robot_driver/doc/install_urcap_cb3.md) for external control.
 
-### Create new equivalent files for UR:
+# Code changes
+
+## Create new equivalent files for the robot
 The content of these will depend on the robot's ROS topics/services/action clients used for joint control and perception.
-For object detection, the rostopics passed in `launch/fetch.launch` need to be changed to either the robot's depth camera or Kinect sensors.
+For object detection, the rostopics passed in `launch/$ROBOT.launch` need to be changed to either the robot's depth camera or Kinect sensors.
 
-```
-launch/fetch_app.launch
-launch/fetch.launch
-launch/fetch_moveit.launch
-src/fetch_action_node.cpp
-include/rapid_pbd/fetch_actions.h
-src/fetch_actions.cpp
-```
+Create equivalent $ROBOTRobot instances and classes e.g. UniversalRobot.
+The short versions `$ROBOT` are changed to `ur5`.
 
-### Modifications to consider UR as an option:
-Change FetchRobot or BaxterRobot instances to UniversalRobot.
-The short versions `fetch` are changed to `ur`
-```
-src/program_execution_node.cpp
-src/editor.cpp
-src/editor_node.cpp
-src/surface_segmentation_node.cpp
+#### Robot control commands
+* src/program_execution_node.cpp
+* include/rapid_pbd/action_names.h
+* include/rapid_pbd/$ROBOT_actions.h
+* src/$ROBOT_actions.cpp
+* src/$ROBOT_action_node.cpp
 
-include/rapid_pbd/action_names.h
-src/robot_config.cpp
-include/rapid_pbd/robot_config.h
-```
-### Add equivalent packages to
-```
-CMakeLists.txt
-```
+* include/rapid_pbd/robot_config.h
+* src/robot_config.cpp
 
-### Front end:
-Modify the front-end files to take into account the new robot:
-```
-frontend/src/pbd-*.html
-```
+#### src/program_execution_node.cpp
+Create an option to call the correct Robotconfig (created in `robot_config.cpp`). Uses ActionClients.
 
-## Commands to run iRoPro (on the UR)
-Run the following commands in a separate tab
-```
-roscore
-```
+#### Action clients: action_names.h, *_action_node.cpp, *_actions
+These are define the action names that are used to control gripper/arm/head actions.
+These action clients are sometimes loaded with the robot (for Fetch, PR2) or alternatively, you can create an action client yourself (e.g. baxter_actions: GripperAction).
 
-(Optional) If running a UR simulation instead of a real robot:
-```
-roslaunch ur_gazebo ur5.launch
-```
+#### robot_config
+Defines the robot joint/gripper configuration names, this can often be taken from the robot kinematics.yaml
+
+#### User interface / Editor
+Add another if condition for the new robot:
+* src/editor_node.cpp
+* src/surface_segmentation_node.cpp
+
+## Launch files
+Create the respective launch files in the `/launch` folder
+* $ROBOT_app.launch
+* $ROBOT.launch: starts surface_segementation_node, pddl_solver_node, camera topics (if in sim), , remaps actuator topics if required
+* $ROBOT_moveit.launch
+
+## Front end:
+Modify the front-end files `frontend/src/pbd-*.html` to take into account the new robot. Make a search for `fetch` or `pr2`.
 
 
-
-The rest is the same as for the existing robots
-
-## iRoPro nodes (all in separate tabs)
-First run the ROSbridge websocket
+#### `CMakeLists.txt`
+Add the new libraries that you just created e.g.
 ```
-roslaunch rapid_pbd web_prereqs.launch
-```
-Launch the MoveIt launch files. For the Baxter robot you may want to disable the grippers to avoid errors:
-```
-roslaunch rapid_pbd ur_moveit.launch
+add_library(rapid_pbd_$ROBOT_actions src/$ROBOT_actions.cpp)
+add_dependencies(rapid_pbd_$ROBOT_actions ${${PROJECT_NAME}_EXPORTED_TARGETS} ${catkin_EXPORTED_TARGETS})
+target_link_libraries(rapid_pbd_$ROBOT_actions ${catkin_LIBRARIES})
 ```
 
-Start program executor node. For using the robot simulation or mock point cloud data, set `sim:=true` and `kinect:=false`:
-```
-roslaunch rapid_pbd ur.launch sim:=false kinect:=true --screen
-```
+#### package.xml
+Make sure you add any package dependencies to this file by adding them under `<build_depend>` and `<run_depend>`. You can also comment out some that are not required for this robot (e.g. `pr2_*`)
 
-Start editor node:
-```
-roslaunch rapid_pbd editor.launch robot:=ur --screen
-```
+# Missing packages
+You will need to make sure that you have the equivalent packages installed for this robot.
+#### MoveIt
 
-### PDDL planner
-This allows iRoPro to send rostopics to a [PDDL planner](http://docs.ros.org/indigo/api/pddl_planner/)
-```
-roslaunch pddl_planner pddl_ff.launch
-```
 
-### Kinect xBox 
-```
-roslaunch freenect_launch freenect.launch
-```
-
-### Local web app - on http://localhost:8081
-```
-cd ~/catkin_ws/src/rapid_pbd/frontend
-polymer serve
-```
-
-### Robot model for visualization (this might crash the browser)
-```
-cd ~/local/collada
-caddy
-```
-
-## Optional packages
-### Kinect2 instead of Kinect Xbox
-```
-roslaunch kinect2_bridge kinect2_bridge.launch publish_tf:=true
-```
-
-### Static server instead of local web app - on http://localhost:9080
-```
-cd ~/catkin_ws/src/rapid_pbd/frontend
-polymer serve
-```
+## Robot Description
+Check the documentation on the [ur_description](http://wiki.ros.org/ur_description)
