@@ -55,6 +55,11 @@ git clone https://github.com/jsk-ros-pkg/jsk_planning.git
 catkin build pddl_planner
 ```
 
+### ROSbridge websocket
+```
+sudo apt-get install ros-melodic-ros-bridge-server ros-melodic-tf2-web-republisher
+```
+
 ### rosdep
 
 Get other dependencies through `rosdep`:
@@ -70,7 +75,7 @@ git clone https://github.com/jstnhuang/moveit_goal_builder.git
 ```
 Other ones that might be missing (for your distribution)
 ```
-sudo apt-get install ros-melodic-mongodb-store ros-melodic-moveit ros-melodic-simple-grasping ros-melodic-tf2-geometry-msgs ros-melodic-moveit-core ros-melodic-cmake-modules ros-melodic-eigen-conversions ros-melodic-pcl-conversions
+sudo apt-get install ros-melodic-ros-bridge-server ros-melodic-mongodb-store ros-melodic-moveit ros-melodic-simple-grasping ros-melodic-tf2-geometry-msgs ros-melodic-moveit-core ros-melodic-cmake-modules ros-melodic-eigen-conversions ros-melodic-pcl-conversions
 ```
 
 ### Remove robot-specific dependencies
