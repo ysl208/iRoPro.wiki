@@ -1,11 +1,15 @@
 ## Commands to run iRoPro (mainly for Baxter robot)
+Where applicable, replace `$ROBOT` with the robot name (baxter or ur5)
+
 Run the following commands in a separate tab
 ```
 roscore
 ```
 
-## Baxter robot commands
-(Optional) If running a Baxter simulation instead of a real robot:
+## Starting the robot
+### (Optional) If no real robot is available, run Gazebo simulation:
+
+#### For the Baxter robot:
 ```
 roslaunch baxter_gazebo baxter_world.launch
 ```
@@ -28,24 +32,42 @@ rosrun baxter_interface head_action_server.py &
 rosrun baxter_examples gripper_cuff_control.py
 ``` 
 
+#### For the Universal robot UR5:
+```
+roslaunch ur_gazebo ur5.launch
+```
+
 ## iRoPro nodes (all in separate tabs)
 First run the ROSbridge websocket
 ```
 roslaunch rapid_pbd web_prereqs.launch
 ```
-Launch the MoveIt launch files. For the Baxter robot you may want to disable the grippers to avoid errors:
+### Launch the MoveIt launch files. 
+#### For the Baxter robot, you may want to disable the grippers to avoid errors:
 ```
 roslaunch rapid_pbd baxter_moveit.launch right_electric_gripper:=false left_electric_gripper:=true
 ```
 
-Start program executor node. For using the robot simulation or mock point cloud data, set `sim:=true` and `kinect:=false`:
+#### For UR5
+```
+roslaunch rapid_pbd ur_moveit.launch
+```
+
+
+### Start program executor node
+For using the robot simulation or mock point cloud data, set `sim:=true` and `kinect:=false`:
+#### For Baxter
 ```
 roslaunch rapid_pbd baxter.launch sim:=false kinect:=true --screen
 ```
-
-Start editor node:
+#### For UR5
 ```
-roslaunch rapid_pbd editor.launch robot:=baxter --screen
+roslaunch rapid_pbd ur.launch sim:=false kinect:=false --screen
+```
+
+### Start editor node
+```
+roslaunch rapid_pbd editor.launch robot:=$ROBOT --screen
 ```
 
 ### PDDL planner
