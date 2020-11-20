@@ -66,3 +66,6 @@ You will need to make sure that you have the equivalent packages installed for t
 
 ## Robot Description
 Check the documentation on the [ur_description](http://wiki.ros.org/ur_description)
+```
+cp -r ~/catkin_ws/src/universal_robot/ur_description/ ~/local/collada
+```
