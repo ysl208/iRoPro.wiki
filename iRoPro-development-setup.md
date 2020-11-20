@@ -2,8 +2,8 @@
 Clone this repository and its messages:
 ```
 cd ~/catkin_ws/src
-git clone https://github.com:ysl208/iRoPro.git
-git clone https://github.com:ysl208/rapid_pbd_msgs.git
+git clone https://github.com/ysl208/iRoPro.git
+git clone https://github.com/ysl208/rapid_pbd_msgs.git
 ```
 Rename iRoPro to rapid_pbd
 
@@ -22,7 +22,7 @@ $ python -c 'import pymongo; print pymongo.version'
 [This fork](https://github.com/jstnhuang/mongodb_store) of `mongodb_store` is necessary to avoid startup errors (see [strands-project/mongodb_store#196](https://github.com/strands-project/mongodb_store/issues/196)):
 ```
 cd ~/catkin_ws/src
-git clone https://github.com:jstnhuang/mongodb_store.git
+git clone https://github.com/jstnhuang/mongodb_store.git
 ```
 Or just install the official version:
 ```
@@ -64,10 +64,19 @@ rosdep install --from-paths src --ignore-src --rosdistro=<distribution> -y
 ```
 For ROS melodic, you might need these:
 ```
-git clone https://github.com/RobotWebTools/ros_web_video.git
+git clone https://github.com/RobotWebTools/web_video_server.git # previously ros_web_video
 git clone https://github.com/jstnhuang/robot_markers.git
 git clone https://github.com/jstnhuang/moveit_goal_builder.git
 ```
+Other ones that might be missing (for your distribution)
+```
+sudo apt-get install ros-melodic-mongodb-store ros-melodic-moveit ros-melodic-simple-grasping ros-melodic-tf2-geometry-msgs ros-melodic-moveit-core ros-melodic-cmake-modules ros-melodic-eigen-conversions ros-melodic-pcl-conversions
+```
+
+### Remove robot-specific dependencies
+Check the `package.xml` and `CMakeLists.txt` files for robot-specific dependencies and remove them e.g.
+
+- PR2: `pr2_controllers_msgs`, `pr2_mechanism_msgs`, all `rapid_pbd_pr2_*` files and packages
 
 ## Build it
 You might want to install `python-catkin-tools` first in order to use `catkin build <package>`:
@@ -78,6 +87,27 @@ To build all packages, run
 ```
 catkin build
 ```
+
+or more specifically build only 
+```
+catkin build rapid_pbd
+```
+
+### Error when building
+If you encounter an error similar to the one below, it means that some packages are missing.
+
+```
+CMake Error at /opt/ros/hydro/share/catkin/cmake/catkinConfig.cmake:75 (find_package): Could not find a package configuration file provided by "<package>" with any of the following names:
+
+<package>Config.cmake
+<package>-config.cmake
+```
+
+Most likely, you can install it using
+```
+sudo apt-get install ros-<distribution>-<package>
+```
+
 
 # Frontend
 ## Build the frontend
@@ -188,7 +218,7 @@ You will need to write your own code to save point clouds in the `base_link` fra
 Or, you can use the [CSE 481C](https://github.com/cse481sp17/cse481c) class code:
 ```
 cd ~/catkin_ws/src
-git clone https://github.com:cse481sp17/cse481c.git
+git clone https://github.com/cse481sp17/cse481c.git
 catkin build
 rosrun perception save_cloud NAME.bag
 rosrun applications publish_saved_cloud NAME.bag
@@ -197,5 +227,5 @@ rosrun applications publish_saved_cloud NAME.bag
 ### Baxter eyes
 For having Baxter eyes that follow the joints, install the package [baxter_eyes](https://github.com/Anne-Gaisne/baxter_eyes)
 ```
-git clone https://github.com:Anne-Gaisne/baxter_eyes.git
+git clone https://github.com/Anne-Gaisne/baxter_eyes.git
 ```
