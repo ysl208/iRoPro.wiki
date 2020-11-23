@@ -37,6 +37,11 @@ rosrun baxter_examples gripper_cuff_control.py
 roslaunch ur_gazebo ur5.launch
 ```
 
+Start gripper action server
+```
+roslaunch robotiq_2f_gripper_action_server robotiq_2f_gripper_action_server.launch
+```
+
 ## iRoPro nodes (all in separate tabs)
 First run the ROSbridge websocket
 ```
