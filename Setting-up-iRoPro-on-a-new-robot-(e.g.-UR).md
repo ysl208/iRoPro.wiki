@@ -33,10 +33,16 @@ Make sure you are running all action servers: gripper action server, joint traje
 * For UniversalRobots there is [Robotiq](https://github.com/ros-industrial/robotiq/)
 * For [Baxter robot](https://github.com/RethinkRobotics/baxter_interface)
 
-In the $robot.launch file, you will need to specify the correct ros topic name which corresponds to the action server.
-
 #### action_names.h
 Contains the name of the action server that are different to the default ones. This can be found in the `*_action_client.py` file, what is being passed to `SimpleActionServer`.
+
+If you do not need to change the goal message type you can just redirect the topic name in the $robot.launch file. You will need to specify the correct ROS topic name which corresponds to the action server and map it accordingly. E.g.
+```
+action_names.h: kGripperActionName[] = "gripper_action";
+ur.launch: <remap from="arm_joint_action" to="/arm_controller/follow_joint_trajectory" />
+```
+
+If you need to modify the goal format before sending it to the server, create a new class in $robot_actions.cpp. E.g. GripperAction().
 
 #### robot_config
 Defines the robot joint/gripper configuration names, this can often be taken from the robot `kinematics.yaml`.
