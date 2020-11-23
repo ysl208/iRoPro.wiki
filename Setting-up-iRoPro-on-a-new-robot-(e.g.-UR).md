@@ -27,11 +27,19 @@ The short versions `$ROBOT` are changed to `ur5`.
 Create an option to call the correct Robotconfig (created in `robot_config.cpp`). Uses ActionClients.
 
 #### Action clients: action_names.h, *_action_node.cpp, *_actions
-These are define the action names that are used to control gripper/arm/head actions.
-These action clients are sometimes loaded with the robot (for Fetch, PR2) or alternatively, you can create an action client yourself (e.g. baxter_actions: GripperAction).
+You need to create an [action client](http://wiki.ros.org/actionlib) that sends a goal to the action server. Action servers are sometimes loaded with the robot (for Fetch, PR2) or need to be launched separately (e.g. for Baxter). If you need to convert the input to a specific goal format (e.g. `GripperCommandAction`), you can create an action client (e.g. `baxter_actions: GripperAction`). 
+
+Make sure you are running all action servers: gripper action server, joint trajectory action server, etc. These are generally provided the the robot packages:
+* For UniversalRobots there is [Robotiq](https://github.com/ros-industrial/robotiq/)
+* For [Baxter robot](https://github.com/RethinkRobotics/baxter_interface)
+
+In the $robot.launch file, you will need to specify the correct ros topic name which corresponds to the action server.
+
+#### action_names.h
+Contains the name of the action server that are different to the default ones. This can be found in the `*_action_client.py` file, what is being passed to `SimpleActionServer`.
 
 #### robot_config
-Defines the robot joint/gripper configuration names, this can often be taken from the robot kinematics.yaml
+Defines the robot joint/gripper configuration names, this can often be taken from the robot `kinematics.yaml`.
 
 #### User interface / Editor
 Add another if condition for the new robot:
@@ -48,7 +56,7 @@ Create the respective launch files in the `/launch` folder
 Modify the front-end files `frontend/src/pbd-*.html` to take into account the new robot. Make a search for `fetch` or `pr2`.
 
 
-#### `CMakeLists.txt`
+#### CMakeLists.txt
 Add the new libraries that you just created e.g.
 ```
 add_library(rapid_pbd_$ROBOT_actions src/$ROBOT_actions.cpp)
