@@ -185,13 +185,16 @@ cp -r src/baxter_common/*_description/ ~/local/collada/
 ```
 
 You need to serve it as static content, but you must explicitly allow cross-origin requests.
-One way to do this is to use the [Caddy](https://caddyserver.com/) web server:
+One way to do this is to use the [Caddy](https://caddyserver.com/) web server. [Install](https://caddyserver.com/docs/download#debian-ubuntu-raspbian) it:
 
 ```
-curl https://getcaddy.com | bash -s personal http.cors
+echo "deb [trusted=yes] https://apt.fury.io/caddy/ /" \
+    | sudo tee -a /etc/apt/sources.list.d/caddy-fury.list
+sudo apt update
+sudo apt install caddy
 ```
 
-- Add the following Caddyfile to ~/local/collada:
+Add the following Caddyfile to ~/local/collada:
 
 ```
 cd ~/local/collada
@@ -200,15 +203,24 @@ vim Caddyfile
 
 **Caddyfile**
 ```
+{
+    admin off
+    http_port 8080
+    #tls off
+}
 localhost:8001
-cors
-tls off
+#cors
+# Allow all cross origin requests
+header {
+    Access-Control-Allow-Origin *
+    -Server
+}
 ```
 
-Now to serve the URDF, just run Caddy:
+Now to serve the URDF, just [run Caddy](https://caddyserver.com/docs/command-line):
 ```
 cd ~/local/collada
-caddy
+caddy run
 ```
 
 # Optional setup
