@@ -50,6 +50,13 @@ If you need to modify the goal format before sending it to the server, create a 
 * Adjust the parameters for object detection in `surface_segmentation.yaml`.
 * `planning_domain.yaml` contains fixed world positions and objects that the robot can detect
 
+#### robot_config.cpp
+Here we need to specify the robot link names that are needed for action commands to move joints or grippers.
+* `planning_frame`: usually the same as the `base_link`
+* `base_link`: usually the robot base
+* `torso_link`: refers to the robot torso that can move up or down
+* `gripper_open/close_positions` can have different ranges e.g. [0,1] or [0,100]
+* `default_gripper_poses` are hard-coded positions of a default pose that you want to consider the 'home' pose. The order needs to be the same as the joint names.
 
 #### User interface / Editor
 Add another if condition for the new robot:
