@@ -28,6 +28,7 @@ Create an option to call the correct Robotconfig (created in `robot_config.cpp`)
 
 #### Action clients: action_names.h, *_action_node.cpp, *_actions
 You need to create an [action client](http://wiki.ros.org/actionlib) that sends a goal to the action server. Action servers are sometimes loaded with the robot (for Fetch, PR2) or need to be launched separately (e.g. for Baxter). If you need to convert the input to a specific goal format (e.g. `GripperCommandAction`), you can create an action client (e.g. `baxter_actions: GripperAction`). 
+* Check if the robot needs to have a freedrive mode activated to allow kinesthetic manipulation (for the demonstration), then you might need to add Freeze/Unfreeze actions. For UR5 you can refer to the [API](https://s3-eu-west-1.amazonaws.com/ur-support-site/32554/scriptManual-3.5.4.pdf).
 
 Make sure you are running all action servers: gripper action server, joint trajectory action server, etc. These are generally provided the the robot packages:
 * For UniversalRobots there is [Robotiq](https://github.com/ros-industrial/robotiq/)
