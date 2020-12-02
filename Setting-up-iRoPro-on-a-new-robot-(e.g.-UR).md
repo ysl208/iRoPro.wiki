@@ -44,8 +44,11 @@ ur.launch: <remap from="arm_joint_action" to="/arm_controller/follow_joint_traje
 
 If you need to modify the goal format before sending it to the server, create a new class in $robot_actions.cpp. E.g. GripperAction().
 
-#### robot_config
-Defines the robot joint/gripper configuration names, this can often be taken from the robot `kinematics.yaml`.
+#### Configurations
+* Defines the robot joint/gripper configuration names, this can often be taken from the robot `kinematics.yaml`.
+* Adjust the parameters for object detection in `surface_segmentation.yaml`.
+* `planning_domain.yaml` contains fixed world positions and objects that the robot can detect
+
 
 #### User interface / Editor
 Add another if condition for the new robot:
