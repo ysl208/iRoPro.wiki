@@ -55,6 +55,7 @@ Here we need to specify the robot link names that are needed for action commands
 * `planning_frame`: usually the same as the `base_link`
 * `base_link`: usually the robot base
 * `torso_link`: refers to the robot torso that can move up or down
+* `ee_frame_for_group`: the high-level frame for the gripper, check the tf using `rosrun tf view_frames`
 * `gripper_open/close_positions` can have different ranges e.g. [0,1] or [0,100]
 * `default_gripper_poses` are hard-coded positions of a default pose that you want to consider the 'home' pose. The order needs to be the same as the joint names.
 
