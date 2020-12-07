@@ -64,6 +64,13 @@ Add another if condition for the new robot:
 * src/editor_node.cpp
 * src/surface_segmentation_node.cpp
 
+#### surface_segmentation_node.cpp
+To make sure that the `cloud_msg.header.frame_id` is correct, test the [surface perception](https://github.com/jstnhuang/surface_perception) demo:
+```
+rosrun surface_perception demo FRAME_ID cloud_in:=<rostopic>
+```
+The above command should show the correct detected object markers (in the correct robot position).
+
 ## Launch files
 Create the respective launch files in the `/launch` folder
 * $ROBOT_app.launch
