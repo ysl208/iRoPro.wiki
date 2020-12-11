@@ -67,7 +67,7 @@ roslaunch rapid_pbd baxter.launch sim:=false kinect:=true --screen
 ```
 #### For UR5
 ```
-roslaunch rapid_pbd ur.launch sim:=false kinect:=false --screen
+roslaunch rapid_pbd ur.launch sim:=false realsense:=true --screen
 ```
 
 ### Start editor node
