@@ -11,7 +11,7 @@ catkin build
 
 or more specifically build only 
 ```
-catkin build rapid_pbd
+catkin build iropro
 ```
 ### Error when building
 If you encounter an error similar to the one below, it means that some packages are missing.
@@ -125,10 +125,10 @@ cd ~/catkin_ws/src
 git clone https://github.com/ysl208/iRoPro.git
 git clone https://github.com/ysl208/rapid_pbd_msgs.git
 ```
-Rename iRoPro to rapid_pbd. Make sure the packages can be built successfully
+Make sure the packages can be built successfully
 ```
 cd ~/catkin_ws
-catkin build rapid_pbd
+catkin build iropro
 ```
 
 # Frontend
@@ -163,7 +163,7 @@ npm install -g bower polymer-cli
 
 Go to the `frontend` folder and run `bower update`:
 ```
-cd rapid_pbd/frontend
+cd iropro/frontend
 bower update
 ```
 
@@ -193,8 +193,8 @@ cp -r /opt/ros/<distro>/share/fetch_description ~/local/collada
 
 For the Baxter robot, you will also need the end-effector descriptions:
 ```
-cp -r ~/catkin_ws/src/rapid_pbd/config/baxter_description ~/local/collada
-cp -r ~/catkin_ws/src/rapid_pbd/config/rethink_ee_description ~/local/collada
+cp -r ~/catkin_ws/src/iropro/config/baxter_description ~/local/collada
+cp -r ~/catkin_ws/src/iropro/config/rethink_ee_description ~/local/collada
 ```
 Or you could copy the official ones from baxter_common:
 ```
