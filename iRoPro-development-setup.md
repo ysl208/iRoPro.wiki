@@ -1,21 +1,41 @@
-# Clone iRoPro
-Clone this repository and its messages:
+# Pre-requisites
+## Building packages
+Instead of using `catkin_make` you might want to install `python-catkin-tools` first in order to use `catkin build <package>`:
 ```
-cd ~/catkin_ws/src
-git clone https://github.com/ysl208/iRoPro.git
-git clone https://github.com/ysl208/rapid_pbd_msgs.git
+sudo apt-get install python-catkin-tools
 ```
-Rename iRoPro to rapid_pbd
+To build all packages, run
+```
+catkin build
+```
 
-# Build the backend
+or more specifically build only 
+```
+catkin build rapid_pbd
+```
+### Error when building
+If you encounter an error similar to the one below, it means that some packages are missing.
+
+```
+CMake Error at /opt/ros/hydro/share/catkin/cmake/catkinConfig.cmake:75 (find_package): Could not find a package configuration file provided by "<package>" with any of the following names:
+
+<package>Config.cmake
+<package>-config.cmake
+```
+
+Most likely, you can install it using
+```
+sudo apt-get install ros-<distribution>-<package>
+```
+
 ## Backend dependencies
 
 ### MongoDB
 
-Install `pymongo` version 3.4:
+Install `pymongo` version 3.4 using python3-pip:
 ```
-$ sudo pip install pymongo==3.4
-$ python -c 'import pymongo; print pymongo.version'
+$ sudo pip3 install pymongo==3.4
+$ python -c 'import pymongo; print(pymongo.version)'
 3.4.0
 ```
 
@@ -36,7 +56,12 @@ cd ~/catkin_ws/src
 git clone https://github.com/jstnhuang/surface_perception.git
 git clone https://github.com/jstnhuang/transform_graph.git
 ```
-
+Make sure the packages can be built successfully
+```
+cd ~/catkin_ws
+catkin build surface_perception 
+catkin build transform_graph
+```
 ###  MoveIt for motion planning
 Install [MoveIt](https://moveit.ros.org/install/) which is for motion planning:
 ```
@@ -46,10 +71,10 @@ sudo apt-get install ros-<distribution>-moveit ros-<distribution>-simple-graspin
 ###  PDDL planner
 Install [PDDL planner](http://docs.ros.org/indigo/api/pddl_planner/html/) developed by Ryohei Ueda available for ROS indigo:
 ```
-sudo apt-get install ros-indigo-pddl-planner ros-indigo-pddl-planner-msgs
+sudo apt-get install ros-indigo-pddl-planner ros-indigo-pddl-msgs
 (optional) sudo apt-get install ros-indigo-pddl-planner-viewer
 ```
-If you want to install it for ROS melodic, you can install it from source by cloning
+If you want to install it for other ROS distributions, you can install it from source by cloning
 ```
 git clone https://github.com/jsk-ros-pkg/jsk_planning.git
 catkin build pddl_planner
@@ -57,7 +82,7 @@ catkin build pddl_planner
 
 ### ROSbridge websocket
 ```
-sudo apt-get install ros-melodic-ros-bridge-server ros-melodic-tf2-web-republisher
+sudo apt-get install ros-<distribution>-rosbridge-server ros-<distribution>-tf2-web-republisher
 ```
 
 ### rosdep
@@ -73,9 +98,19 @@ git clone https://github.com/RobotWebTools/web_video_server.git # previously ros
 git clone https://github.com/jstnhuang/robot_markers.git
 git clone https://github.com/jstnhuang/moveit_goal_builder.git
 ```
-Other ones that might be missing (for your distribution)
+Make sure the packages can be built successfully
 ```
-sudo apt-get install ros-melodic-ros-bridge-server ros-melodic-mongodb-store ros-melodic-moveit ros-melodic-simple-grasping ros-melodic-tf2-geometry-msgs ros-melodic-moveit-core ros-melodic-cmake-modules ros-melodic-eigen-conversions ros-melodic-pcl-conversions
+cd ~/catkin_ws
+catkin build moveit_goal_builder robot_markers
+```
+Other ones that might be missing (for your distribution) e.g. for melodic
+```
+sudo apt-get install
+ros-melodic-tf2-geometry-msgs 
+ros-melodic-moveit-core 
+ros-melodic-cmake-modules 
+ros-melodic-eigen-conversions 
+ros-melodic-pcl-conversions
 ```
 
 ### Remove robot-specific dependencies
@@ -83,36 +118,18 @@ Check the `package.xml` and `CMakeLists.txt` files for robot-specific dependenci
 
 - PR2: `pr2_controllers_msgs`, `pr2_mechanism_msgs`, all `rapid_pbd_pr2_*` files and packages
 
-## Build it
-You might want to install `python-catkin-tools` first in order to use `catkin build <package>`:
+# Installing iRoPro
+Clone this repository and its messages:
 ```
-sudo apt-get install python-catkin-tools
+cd ~/catkin_ws/src
+git clone https://github.com/ysl208/iRoPro.git
+git clone https://github.com/ysl208/rapid_pbd_msgs.git
 ```
-To build all packages, run
+Rename iRoPro to rapid_pbd. Make sure the packages can be built successfully
 ```
-catkin build
-```
-
-or more specifically build only 
-```
+cd ~/catkin_ws
 catkin build rapid_pbd
 ```
-
-### Error when building
-If you encounter an error similar to the one below, it means that some packages are missing.
-
-```
-CMake Error at /opt/ros/hydro/share/catkin/cmake/catkinConfig.cmake:75 (find_package): Could not find a package configuration file provided by "<package>" with any of the following names:
-
-<package>Config.cmake
-<package>-config.cmake
-```
-
-Most likely, you can install it using
-```
-sudo apt-get install ros-<distribution>-<package>
-```
-
 
 # Frontend
 ## Build the frontend
@@ -245,4 +262,56 @@ rosrun applications publish_saved_cloud NAME.bag
 For having Baxter eyes that follow the joints, install the package [baxter_eyes](https://github.com/Anne-Gaisne/baxter_eyes)
 ```
 git clone https://github.com/Anne-Gaisne/baxter_eyes.git
+```
+
+
+# Common issues
+### Need to enable the -std=c++11 or -std=gnu++11 compiler options
+When building `catkin build robot_markers` the following error occurs
+```
+/usr/include/c++/4.8/bits/c++0x_warning.h:32:2: error: #error "This file requires compiler and library support for the ISO C++ 2011 standard." This support is currently experimental, and must be enabled with the -std=c++11 or -std=gnu++11 compiler options.
+```
+Put this line :
+```set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11")```
+after the first line of `CMakeLists.txt` located in `src/robot_markers` directory
+
+### error: expected unqualified-id before ‘[’ tokenfor(const auto & [link, color] : colors)
+When building `catkin build robot_markers` the following error occurs
+TO DO
+
+### python empy not found
+When running `catkin build` I get the following error
+```
+CMake Error at /opt/ros/melodic/share/catkin/cmake/empy.cmake:29 (message):
+  Unable to find either executable 'empy' or Python module 'em'...  try
+  installing the package 'python-empy'
+Call Stack (most recent call first):
+  /opt/ros/melodic/share/catkin/cmake/all.cmake:163 (include)
+  /opt/ros/melodic/share/catkin/cmake/catkinConfig.cmake:20 (include)
+  CMakeLists.txt:56 (find_package)
+```
+This can be solved by telling it to use python3
+```
+catkin build -DPYTHON_EXECUTABLE=/usr/bin/python3 -DPYTHON_INCLUDE_DIR=/usr/include/python3.7m
+```
+
+### `roscd` doesn't work
+```
+Command 'roscd' not found, did you mean:
+  command 'rosco' from deb python3-rosinstall (0.7.8-4)
+Try: sudo apt install <deb name>
+```
+You need to install rosbash
+```sudo apt-get install ros-<distro>-rosbash```
+
+### MongoClient not found
+```
+CMake Error at mongodb_store/cmake/FindMongoClient.cmake:72 (message):
+  MongoClient not found.
+Call Stack (most recent call first):
+  mongodb_store/CMakeLists.txt:9 (find_package)
+```
+mongodb_store depends on `mongodb` and `mongodb-dev`, make sure they are installed:
+```
+sudo apt-get install mongodb mongodb-dev
 ```
