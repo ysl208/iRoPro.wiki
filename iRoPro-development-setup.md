@@ -1,4 +1,7 @@
 # Pre-requisites
+If you're using the Baxter SDK, it is written in python 2.7, so you will either need to install ROS Indigo on Ubuntu 14.04 or create a virtual environment with the correct python version:
+``` conda create -n iropro -c anaconda python=2.7```
+
 ## Building packages
 Instead of using `catkin_make` you might want to install `python-catkin-tools` first in order to use `catkin build <package>`:
 ```
