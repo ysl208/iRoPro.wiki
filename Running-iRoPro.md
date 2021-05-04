@@ -16,12 +16,12 @@ roslaunch baxter_gazebo baxter_world.launch
 
 Enable robot
 ```
-rosrun baxter_tools enable_robot.py -e && rosrun baxter_tools tuck_arms -u
+rosrun baxter_tools enable_robot.py -e && rosrun baxter_tools tuck_arms.py -u
 ```
 
 Disable robot
 ```
-rosrun baxter_tools enable_robot.py -d && rosrun baxter_tools tuck_arms -t
+rosrun baxter_tools enable_robot.py -d && rosrun baxter_tools tuck_arms.py -t
 ```
 
 Start gripper and joint action servers & gripper cuff buttons
@@ -45,17 +45,17 @@ roslaunch robotiq_2f_gripper_action_server robotiq_2f_gripper_action_server.laun
 ## iRoPro nodes (all in separate tabs)
 First run the ROSbridge websocket
 ```
-roslaunch rapid_pbd web_prereqs.launch
+roslaunch iropro web_prereqs.launch
 ```
 ### Launch the MoveIt launch files. 
 #### For the Baxter robot, you may want to disable the grippers to avoid errors:
 ```
-roslaunch rapid_pbd baxter_moveit.launch right_electric_gripper:=false left_electric_gripper:=true
+roslaunch iropro baxter_moveit.launch right_electric_gripper:=false left_electric_gripper:=true
 ```
 
 #### For UR5
 ```
-roslaunch rapid_pbd ur_moveit.launch
+roslaunch iropro ur_moveit.launch
 ```
 
 
@@ -63,16 +63,16 @@ roslaunch rapid_pbd ur_moveit.launch
 For using the robot simulation or mock point cloud data, set `sim:=true` and `kinect:=false`:
 #### For Baxter
 ```
-roslaunch rapid_pbd baxter.launch sim:=false kinect:=true --screen
+roslaunch iropro baxter.launch sim:=false kinect:=true --screen
 ```
 #### For UR5
 ```
-roslaunch rapid_pbd ur.launch sim:=false realsense:=true --screen
+roslaunch iropro ur.launch sim:=false realsense:=true --screen
 ```
 
 ### Start editor node
 ```
-roslaunch rapid_pbd editor.launch robot:=$ROBOT --screen
+roslaunch iropro editor.launch robot:=$ROBOT --screen
 ```
 
 ### PDDL planner
@@ -88,7 +88,7 @@ roslaunch freenect_launch freenect.launch
 
 ### Local web app - on http://localhost:8081
 ```
-cd ~/catkin_ws/src/rapid_pbd/frontend
+cd ~/catkin_ws/src/iropro/frontend
 polymer serve
 ```
 
@@ -112,6 +112,6 @@ roslaunch kinect2_bridge kinect2_bridge.launch publish_tf:=true
 
 ### Static server instead of local web app - on http://localhost:9080
 ```
-cd ~/catkin_ws/src/rapid_pbd/frontend
+cd ~/catkin_ws/src/iropro/frontend
 polymer serve
 ```
